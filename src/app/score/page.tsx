@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MentionNonOfficielle } from "@/components/MentionNonOfficielle";
+import type { Bibliotheque } from "@/moteur/bibliotheque";
 import type { Bareme } from "@/moteur/score";
+import bibliotheque from "../../../donnees/bibliotheque-skills.json";
 import bareme from "../../../donnees/score-united-international.json";
 import { EstimateurScore } from "./EstimateurScore";
 
@@ -16,17 +18,18 @@ export default function PageScore() {
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold">Estimer le score</h1>
         <p className="text-sm opacity-80">
-          Indique ton niveau, ton effectif et, pour chaque catégorie, combien d&apos;athlètes
-          réalisent des skills du niveau. Le score se met à jour tout seul.
+          Ajoute les skills de ta routine, catégorie par catégorie, avec le nombre de groupes ou
+          d&apos;athlètes qui les réalisent. Le score se met à jour tout seul. Prochaine étape :
+          l&apos;éditeur de routine en 8-counts remplira cet écran pour toi.
         </p>
       </header>
       <MentionNonOfficielle />
       <p className="rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
-        Première version : les plafonds viennent des feuilles United Scoring International
-        2026-2027, mais les points de chaque palier et les retraits d&apos;exécution sont des
-        hypothèses. Ils seront ajustés avec de vraies feuilles de score.
+        Version de travail : le barème a été recalé sur de vraies feuilles de score United Scoring
+        (décembre 2026), mais il n&apos;a pas encore été relu par un juge. Vérifie toujours avec
+        les règles officielles.
       </p>
-      <EstimateurScore bareme={bareme as Bareme} />
+      <EstimateurScore bareme={bareme as Bareme} skills={(bibliotheque as Bibliotheque).skills} />
     </main>
   );
 }

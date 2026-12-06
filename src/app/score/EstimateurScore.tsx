@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { Confiance } from "@/moteur/bibliotheque";
-import { estimerScore, type Bareme, type Palier, type Quantite, type TypeQuantite } from "@/moteur/score";
+import { filtrerSkills, type Confiance, type Skill } from "@/moteur/bibliotheque";
+import { estimerScore, type Bareme, type Element, type TypeQuantite } from "@/moteur/score";
 
 const nombre = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
 
@@ -12,30 +12,45 @@ const CONFIANCE: Record<Confiance, string> = {
   elevee: "Confiance élevée",
 };
 
-const UNITE: Record<TypeQuantite, string> = { building: "groupes", tumbling: "athlètes" };
-
-function repere(palier: Palier, q: Quantite | undefined, type: TypeQuantite) {
-  if (!q || palier === "aucun") return undefined;
-  const t = q[type];
-  const n = palier === "moins_majorite" ? `moins de ${t.majorite}` : `${t[palier]} ou +`;
-  return `${n} ${UNITE[type]}`;
-}
+const UNITE: Record<TypeQuantite, [string, string]> = {
+  building: ["groupe", "groupes"],
+  tumbling: ["athlète", "athlètes"],
+};
+const unite = (n: number, t: TypeQuantite) => `${n} ${UNITE[t][n > 1 ? 1 : 0]}`;
 
 const bouton = (actif: boolean) =>
-  `min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium ${
+  `min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium disabled:opacity-40 ${
     actif ? "border-violet-700 bg-violet-700 text-white" : "border-gray-300 dark:border-gray-600"
   }`;
 
-export function EstimateurScore({ bareme }: { bareme: Bareme }) {
+function Compteur({ valeur, min, max, libelle, onChange }: {
+  valeur: number; min: number; max: number; libelle: string; onChange: (n: number) => void;
+}) {
+  return (
+    <div className="flex items-center gap-2" role="group" aria-label={libelle}>
+      <button type="button" aria-label={`${libelle} : un de moins`} className={bouton(false)} disabled={valeur <= min} onClick={() => onChange(valeur - 1)}>
+        −
+      </button>
+      <span className="min-w-8 text-center text-lg font-bold" aria-live="polite">{valeur}</span>
+      <button type="button" aria-label={`${libelle} : un de plus`} className={bouton(false)} disabled={valeur >= max} onClick={() => onChange(valeur + 1)}>
+        +
+      </button>
+    </div>
+  );
+}
+
+export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Skill[] }) {
   const niveaux = [...new Set(bareme.categories.flatMap((c) => c.niveaux))].sort();
   const effMin = Math.min(...bareme.quantites.map((q) => q.effectif.min));
   const effMax = Math.max(...bareme.quantites.map((q) => q.effectif.max));
   const [niveau, setNiveau] = useState(niveaux[0]);
   const [effectif, setEffectif] = useState(20);
-  const [paliers, setPaliers] = useState<Partial<Record<string, Palier>>>({});
+  const [elements, setElements] = useState<Partial<Record<string, Element[]>>>({});
 
-  const r = estimerScore(bareme, { niveau, effectif, paliers });
+  const r = estimerScore(bareme, skills, { niveau, effectif, elements });
   const sourceDe = (id: string) => bareme.sources.find((s) => s.id === id);
+  const nomDe = (code: string) => skills.find((s) => s.code === code)?.nom ?? code;
+  const changer = (cat: string, liste: Element[]) => setElements({ ...elements, [cat]: liste });
 
   return (
     <div className="flex flex-col gap-5">
@@ -50,17 +65,9 @@ export function EstimateurScore({ bareme }: { bareme: Bareme }) {
             ))}
           </div>
         </fieldset>
-        <div className="flex flex-col gap-2">
-          <span id="effectif" className="font-semibold">Nombre d&apos;athlètes</span>
-          <div className="flex items-center gap-3" role="group" aria-labelledby="effectif">
-            <button type="button" aria-label="Un athlète de moins" className={bouton(false)} disabled={effectif <= effMin} onClick={() => setEffectif(effectif - 1)}>
-              −
-            </button>
-            <span className="min-w-10 text-center text-xl font-bold" aria-live="polite">{effectif}</span>
-            <button type="button" aria-label="Un athlète de plus" className={bouton(false)} disabled={effectif >= effMax} onClick={() => setEffectif(effectif + 1)}>
-              +
-            </button>
-          </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-semibold">Nombre d&apos;athlètes</span>
+          <Compteur valeur={effectif} min={effMin} max={effMax} libelle="Nombre d'athlètes" onChange={setEffectif} />
         </div>
       </section>
 
@@ -93,9 +100,9 @@ export function EstimateurScore({ bareme }: { bareme: Bareme }) {
         {r.categories.map((res) => {
           const cat = bareme.categories.find((c) => c.code === res.code)!;
           const source = sourceDe(cat.source);
-          const choix = paliers[cat.code] ?? "aucun";
+          const liste = elements[cat.code] ?? [];
           return (
-            <li key={res.code} className="flex flex-col gap-2 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+            <li key={res.code} className="flex flex-col gap-3 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="font-semibold">{res.nom}</h2>
                 <span className="shrink-0 text-sm">
@@ -104,40 +111,98 @@ export function EstimateurScore({ bareme }: { bareme: Bareme }) {
               </div>
 
               {cat.mode === "calcule" && (
-                <fieldset className="flex flex-col gap-1">
-                  <legend className="text-sm opacity-80">Qui réalise des skills du niveau ?</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {bareme.paliers_difficulte.paliers.map((p) => (
-                      <button
-                        key={p.code}
-                        type="button"
-                        aria-pressed={p.code === choix}
-                        className={bouton(p.code === choix)}
-                        onClick={() => setPaliers({ ...paliers, [cat.code]: p.code })}
-                      >
-                        {p.libelle}
-                      </button>
-                    ))}
-                  </div>
-                  {repere(choix, r.quantite, cat.quantite) && (
-                    <p className="text-xs opacity-70">Repère pour ton effectif : {repere(choix, r.quantite, cat.quantite)}</p>
+                <>
+                  {r.quantite && (
+                    <p className="text-xs opacity-70">
+                      Pour {effectif} athlètes : la majorité = {unite(r.quantite[cat.quantite].majorite, cat.quantite)}, la plupart ={" "}
+                      {unite(r.quantite[cat.quantite].la_plupart, cat.quantite)}, presque toute l&apos;équipe ={" "}
+                      {unite(r.quantite[cat.quantite].max, cat.quantite)}.
+                    </p>
                   )}
-                </fieldset>
+                  {liste.length > 0 && (
+                    <ul className="flex flex-col gap-2">
+                      {liste.map((e, i) => (
+                        <li key={i} className="flex flex-col gap-2 rounded-md bg-gray-50 p-3 dark:bg-gray-900">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-medium">{nomDe(e.skill)}</span>
+                            <button
+                              type="button"
+                              aria-label={`Retirer ${nomDe(e.skill)}`}
+                              className="min-h-11 min-w-11 text-lg"
+                              onClick={() => changer(cat.code, liste.filter((_, j) => j !== i))}
+                            >
+                              ✕
+                            </button>
+                          </div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-sm">Réalisé par</span>
+                            <div className="flex items-center gap-2">
+                              <Compteur
+                                valeur={e.nombre}
+                                min={1}
+                                max={effectif}
+                                libelle={`Nombre de ${UNITE[cat.quantite][1]} pour ${nomDe(e.skill)}`}
+                                onChange={(n) => changer(cat.code, liste.map((x, j) => (j === i ? { ...x, nombre: n } : x)))}
+                              />
+                              <span className="text-sm">{UNITE[cat.quantite][e.nombre > 1 ? 1 : 0]}</span>
+                            </div>
+                          </div>
+                          {cat.bonus && (
+                            <label className="flex min-h-11 items-center gap-2 text-sm">
+                              <input
+                                type="checkbox"
+                                className="size-5"
+                                checked={e.avance}
+                                onChange={(ev) => changer(cat.code, liste.map((x, j) => (j === i ? { ...x, avance: ev.target.checked } : x)))}
+                              />
+                              Skill avancé pour le niveau
+                            </label>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <label className="flex flex-col gap-1">
+                    <span className="text-sm font-medium">Ajouter un skill</span>
+                    <select
+                      value=""
+                      className="min-h-11 rounded-lg border border-gray-300 bg-transparent px-3 text-base dark:border-gray-600"
+                      onChange={(ev) =>
+                        ev.target.value &&
+                        changer(cat.code, [...liste, { skill: ev.target.value, nombre: r.quantite?.[cat.quantite].la_plupart ?? 1, avance: false }])
+                      }
+                    >
+                      <option value="">Choisir…</option>
+                      {cat.types_skill
+                        .flatMap((type) => filtrerSkills(skills, { niveau, type }))
+                        .map((s) => (
+                          <option key={s.code} value={s.code}>
+                            {s.nom}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                </>
               )}
 
               <div className="text-sm">
-                {res.score && (
+                {res.difficulte && liste.length > 0 && (
+                  <p>
+                    Difficulté reconnue : {res.difficulte.palier ?? "aucun palier atteint"}
+                    {res.difficulte.bonus > 0 && `, bonus ${nombre(res.difficulte.bonus)}`} ({nombre(res.difficulte.points)} /{" "}
+                    {nombre(res.difficulte.max)})
+                  </p>
+                )}
+                {res.score && liste.length > 0 && (
                   <p>
                     Fourchette : {nombre(res.score.prudent)} à {nombre(res.score.optimiste)}
                   </p>
                 )}
-                {res.difficulte && res.difficulte.points < res.difficulte.max && (
-                  <p>
-                    Difficulté : {nombre(res.difficulte.points)} / {nombre(res.difficulte.max)}, il reste{" "}
-                    {nombre(res.difficulte.max - res.difficulte.points)} point(s) à aller chercher.
+                {cat.mode === "jugement" && res.score && (
+                  <p className="opacity-80">
+                    Note des juges, sans skill à saisir : de {nombre(res.score.prudent)} à {nombre(res.score.optimiste)}.
                   </p>
                 )}
-                {cat.mode === "jugement" && <p className="opacity-80">Note donnée par les juges : ici, fourchette de la feuille.</p>}
                 {res.non_determinable && <p className="text-red-800">{res.non_determinable}</p>}
               </div>
 
