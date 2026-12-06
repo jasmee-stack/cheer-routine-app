@@ -13,7 +13,7 @@ Périmètre du MVP (décidé le 6/12/2026) :
 - Score de la routine seule, pas de classement d'événement. Compétitions françaises hors MVP.
 
 ## La personne qui pilote
-Jen est coach, pas développeuse. Elle teste sur le lien de prévisualisation Vercel de chaque PR, sur téléphone. Écris-lui en français, sans jargon. Décris chaque PR par ce qu'elle doit tester, pas par le code.
+Jen est coach, pas développeuse. Elle teste sur le lien de prévisualisation Vercel de chaque PR, sur téléphone (le dépôt est relié à Vercel : chaque push sur une branche de PR crée ce lien, visible dans la PR). Écris-lui en français, sans jargon. Décris chaque PR par ce qu'elle doit tester, pas par le code.
 
 ## Règles du projet
 1. **Une seule fonction par PR.** Petite, testable sur le lien de prévisualisation.
