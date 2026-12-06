@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { filtrerSkills, type Confiance, type Skill } from "@/moteur/bibliotheque";
-import { estimerScore, type Bareme, type Element, type TypeQuantite } from "@/moteur/score";
+import { estimerScore, skillsAvances, type Bareme, type Element, type TypeQuantite } from "@/moteur/score";
 
 const nombre = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
 
@@ -101,6 +101,7 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
           const cat = bareme.categories.find((c) => c.code === res.code)!;
           const source = sourceDe(cat.source);
           const liste = elements[cat.code] ?? [];
+          const avances = skillsAvances(cat, niveau);
           return (
             <li key={res.code} className="flex flex-col gap-3 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
               <div className="flex items-baseline justify-between gap-3">
@@ -130,7 +131,12 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
                       {liste.map((e, i) => (
                         <li key={i} className="flex flex-col gap-2 rounded-md bg-gray-50 p-3 dark:bg-gray-900">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-medium">{nomDe(e.skill)}</span>
+                            <span className="font-medium">
+                              {nomDe(e.skill)}
+                              {avances.includes(e.skill) && (
+                                <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-900">avancé</span>
+                              )}
+                            </span>
                             <button
                               type="button"
                               aria-label={`Retirer ${nomDe(e.skill)}`}
@@ -153,17 +159,6 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
                               <span className="text-sm">{UNITE[cat.quantite][e.nombre > 1 ? 1 : 0]}</span>
                             </div>
                           </div>
-                          {cat.bonus && (
-                            <label className="flex min-h-11 items-center gap-2 text-sm">
-                              <input
-                                type="checkbox"
-                                className="size-5"
-                                checked={e.avance}
-                                onChange={(ev) => changer(cat.code, liste.map((x, j) => (j === i ? { ...x, avance: ev.target.checked } : x)))}
-                              />
-                              Skill avancé pour le niveau
-                            </label>
-                          )}
                         </li>
                       ))}
                     </ul>
@@ -175,7 +170,7 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
                       className="min-h-11 rounded-lg border border-gray-300 bg-transparent px-3 text-base dark:border-gray-600"
                       onChange={(ev) =>
                         ev.target.value &&
-                        changer(cat.code, [...liste, { skill: ev.target.value, nombre: r.quantite?.[cat.quantite].la_plupart ?? 1, avance: false }])
+                        changer(cat.code, [...liste, { skill: ev.target.value, nombre: r.quantite?.[cat.quantite].la_plupart ?? 1 }])
                       }
                     >
                       <option value="">Choisir…</option>
@@ -184,6 +179,7 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
                         .map((s) => (
                           <option key={s.code} value={s.code}>
                             {s.nom}
+                            {avances.includes(s.code) ? " (avancé)" : ""}
                           </option>
                         ))}
                     </select>

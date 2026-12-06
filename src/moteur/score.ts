@@ -31,6 +31,8 @@ export type Categorie = Regle & {
         execution_max: number;
         paliers: Palier[];
         bonus?: { participation: number; par_skill_avance: number; max_skills: number };
+        /** Skills qui comptent comme « avancés », par niveau (clé : niveau). */
+        avances?: Regle & { par_niveau: Partial<Record<string, string[]>> };
       }
     | { mode: "jugement"; min: number; max: number }
   );
@@ -49,7 +51,11 @@ export type Bareme = {
 };
 
 /** Un élément de la routine : un skill, réalisé par un nombre de groupes (building) ou d'athlètes (tumbling). */
-export type Element = { skill: string; nombre: number; avance: boolean };
+export type Element = { skill: string; nombre: number };
+
+/** Codes des skills avancés d'une catégorie au niveau donné (liste vide si inconnue). */
+export const skillsAvances = (c: Categorie, niveau: number): string[] =>
+  (c.mode === "calcule" && c.avances?.par_niveau[String(niveau)]) || [];
 
 export type Entree = {
   niveau: number;
@@ -137,7 +143,8 @@ export function estimerScore(bareme: Bareme, skills: Skill[], entree: Entree): R
         .filter((p) => atteint(p.exige.quantite) >= p.exige.skills)
         .reduce<Palier | undefined>((m, p) => (!m || p.points > m.points ? p : m), undefined);
       const b = c.bonus;
-      const avances = atteint("la_plupart", elements.filter((e) => e.avance));
+      const listeAvances = skillsAvances(c, entree.niveau);
+      const avances = atteint("la_plupart", elements.filter((e) => listeAvances.includes(e.skill)));
       const participation = b && (avances > 0 || atteint("max") > 0) ? b.participation : 0;
       const bonus = participation + (b ? Math.min(avances, b.max_skills) * b.par_skill_avance : 0);
       const difficulte = arrondi(Math.min(c.difficulte_max, (palier?.points ?? 0) + bonus));
@@ -151,10 +158,16 @@ export function estimerScore(bareme: Bareme, skills: Skill[], entree: Entree): R
           `Vise « ${meilleur.libelle} » (${nombre(meilleur.points)} pts) : il faut ${meilleur.exige.skills} skill(s) différent(s) réalisé(s) chacun par au moins ${seuilDe(meilleur.exige.quantite)} ${UNITE[c.quantite]}. Il t'en manque ${manque}.`,
         );
       }
-      if (b && avances < b.max_skills)
+      if (b && avances < b.max_skills && listeAvances.length) {
+        const presents = new Set(elements.map((e) => e.skill));
+        const idees = listeAvances
+          .filter((code) => !presents.has(code))
+          .map((code) => skills.find((s) => s.code === code)?.nom ?? code);
         conseils.push(
-          `Bonus : chaque skill avancé réalisé par au moins ${seuilDe("la_plupart")} ${UNITE[c.quantite]} rapporte ${nombre(b.par_skill_avance)} pt (jusqu'à ${b.max_skills})${participation ? "" : `, plus ${nombre(b.participation)} pt de participation`}. Tu en as ${avances}.`,
+          `Bonus : chaque skill avancé réalisé par au moins ${seuilDe("la_plupart")} ${UNITE[c.quantite]} rapporte ${nombre(b.par_skill_avance)} pt (jusqu'à ${b.max_skills})${participation ? "" : `, plus ${nombre(b.participation)} pt de participation`}. Tu en as ${avances}.` +
+            (idees.length ? ` Skills avancés au niveau ${entree.niveau} : ${idees.join(", ")}.` : ""),
         );
+      }
       if (conseils.length === 0 && difficulte < c.difficulte_max)
         conseils.push("Les points restants demandent des éléments que l'app ne sait pas encore saisir (skills élite, structures…).");
       if (difficulte >= c.difficulte_max) conseils.push("Difficulté maximale atteinte.");
@@ -190,6 +203,7 @@ export function validerBareme(b: Bareme): string[] {
   const regles: [string, Regle][] = [
     ...b.quantites.map((q): [string, Regle] => [`quantites ${q.effectif.min}-${q.effectif.max}`, q]),
     ...b.categories.map((c): [string, Regle] => [c.code, c]),
+    ...b.categories.flatMap((c): [string, Regle][] => (c.mode === "calcule" && c.avances ? [[`${c.code} avancés`, c.avances]] : [])),
   ];
   const codes = b.categories.map((c) => c.code);
   const bornesInvalides = (c: Categorie) =>

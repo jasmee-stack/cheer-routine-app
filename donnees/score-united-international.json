@@ -66,6 +66,14 @@
       "url": "https://github.com/jasmee-stack/cheer-routine-app/blob/main/donnees/README.md",
       "version_document": "1",
       "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_LEVEL_APPROPRIATE",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Level Appropriate Documents International, niveaux 1 à 3",
+      "url": "https://www.unitedscoringpartners.com/international/",
+      "version_document": "10.15.26",
+      "lu_le": "2026-12-06"
     }
   ],
   "quantites": [
@@ -192,7 +200,32 @@
       },
       "types_skill": [
         "stunt"
-      ]
+      ],
+      "avances": {
+        "statut": "a_verifier",
+        "confiance": "faible",
+        "source": "USS_LEVEL_APPROPRIATE",
+        "note": "Skills avancés par niveau, d'après les documents Level Appropriate 2026-27 de United Scoring (tableaux mal extraits du PDF) et une vraie feuille de score. À faire relire par un juge.",
+        "par_niveau": {
+          "1": [
+            "CRADLE_DROIT"
+          ],
+          "2": [
+            "CRADLE_DROIT",
+            "CRADLE_QUART",
+            "DEMI_TOUR_PREP",
+            "LOG_ROLL"
+          ],
+          "3": [
+            "LIB_EXTENSION",
+            "ARABESQUE",
+            "HEEL_STRETCH",
+            "SCORPION",
+            "FULL_UP",
+            "FULL_DOWN"
+          ]
+        }
+      }
     },
     {
       "code": "PYRAMIDE",
@@ -329,7 +362,26 @@
       },
       "types_skill": [
         "tumbling_debout"
-      ]
+      ],
+      "avances": {
+        "statut": "a_verifier",
+        "confiance": "faible",
+        "source": "USS_LEVEL_APPROPRIATE",
+        "note": "Skills avancés par niveau, d'après les documents Level Appropriate 2026-27 de United Scoring (tableaux mal extraits du PDF) et une vraie feuille de score. À faire relire par un juge.",
+        "par_niveau": {
+          "1": [
+            "PONT_ARRIERE",
+            "PONT_AVANT"
+          ],
+          "2": [
+            "FLIC_DEBOUT"
+          ],
+          "3": [
+            "FLICS_ENCHAINES_DEBOUT",
+            "SAUT_FLIC"
+          ]
+        }
+      }
     },
     {
       "code": "TUMBLING_COURU",
@@ -384,7 +436,27 @@
       },
       "types_skill": [
         "tumbling_couru"
-      ]
+      ],
+      "avances": {
+        "statut": "a_verifier",
+        "confiance": "faible",
+        "source": "USS_LEVEL_APPROPRIATE",
+        "note": "Skills avancés par niveau, d'après les documents Level Appropriate 2026-27 de United Scoring (tableaux mal extraits du PDF) et une vraie feuille de score. À faire relire par un juge.",
+        "par_niveau": {
+          "1": [
+            "RONDADE"
+          ],
+          "2": [
+            "RONDADE_FLIC"
+          ],
+          "3": [
+            "RONDADE_SALTO",
+            "RONDADE_FLIC_SALTO",
+            "ROUE_SANS_MAINS",
+            "SALTO_AVANT"
+          ]
+        }
+      }
     },
     {
       "code": "SAUTS",
