@@ -1,0 +1,830 @@
+{
+  "referentiel": "IASF_CHEER_RULES",
+  "version": "2025-2028 (maj 16/07/2025)",
+  "date_effet": "2025-07-16",
+  "sources": [
+    {
+      "id": "IASF_RULES_25_28",
+      "organisme": "IASF",
+      "titre": "IASF Cheer Rules 2025-2028",
+      "url": "https://www.iasfworlds.net/wp-content/uploads/2024/11/iasf_rules_cheer_25-28_final.pdf",
+      "version_document": "mise à jour du 16/07/2025",
+      "lu_le": "2026-12-06"
+    }
+  ],
+  "skills": [
+    {
+      "code": "ROULADE_AVANT",
+      "type": "tumbling_debout",
+      "nom": "Roulade avant",
+      "description": "Roulade vers l'avant, le dos arrondi, en gardant le contact avec le sol.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "ROUE",
+      "type": "tumbling_debout",
+      "nom": "Roue (cartwheel)",
+      "description": "Passage latéral à l'appui sur les mains, jambes écartées.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "APPUI_RENVERSE",
+      "type": "tumbling_debout",
+      "nom": "Appui tendu renversé (handstand)",
+      "description": "Équilibre à l'envers sur les mains, corps aligné.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "PONT_ARRIERE",
+      "type": "tumbling_debout",
+      "nom": "Souplesse arrière (back walkover)",
+      "description": "Passage en arrière par le pont, une jambe après l'autre, sans phase d'envol.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "APPUI_RENVERSE"
+      ],
+      "variantes": [
+        "PONT_AVANT"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "PONT_AVANT",
+      "type": "tumbling_debout",
+      "nom": "Souplesse avant (front walkover)",
+      "description": "Passage en avant par l'appui renversé et le pont, une jambe après l'autre.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "APPUI_RENVERSE"
+      ],
+      "variantes": [
+        "PONT_ARRIERE"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "FLIC_DEBOUT",
+      "type": "tumbling_debout",
+      "nom": "Flip arrière debout (standing back handspring)",
+      "description": "Depuis l'arrêt, impulsion vers l'arrière, passage sur les mains et retour sur les pieds. Un seul au niveau 2.",
+      "niveau_min": 2,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "PONT_ARRIERE"
+      ],
+      "variantes": [
+        "FLICS_ENCHAINES_DEBOUT"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "FLICS_ENCHAINES_DEBOUT",
+      "type": "tumbling_debout",
+      "nom": "Flips arrière enchaînés debout",
+      "description": "Plusieurs flips arrière à la suite, depuis l'arrêt.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "FLIC_DEBOUT"
+      ],
+      "variantes": [
+        "SAUT_FLIC"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "SAUT_FLIC",
+      "type": "tumbling_debout",
+      "nom": "Saut enchaîné sur flip (jump to back handspring)",
+      "description": "Un saut (ex. toe touch) suivi directement d'un flip arrière.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "FLIC_DEBOUT"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Le salto arrière debout (standing back tuck) n'apparaît qu'au niveau 4 dans notre lecture : il n'est pas dans cette liste. Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "RONDADE",
+      "type": "tumbling_couru",
+      "nom": "Rondade (round-off)",
+      "description": "Élan, appui des mains et réception pieds joints face à l'arrivée. Au niveau 1, rien ne doit suivre la rondade.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "ROUE"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "RONDADE_FLIC",
+      "type": "tumbling_couru",
+      "nom": "Rondade flip (round-off back handspring)",
+      "description": "Rondade suivie d'un ou plusieurs flips arrière.",
+      "niveau_min": 2,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "RONDADE",
+        "FLIC_DEBOUT"
+      ],
+      "variantes": [
+        "RONDADE_FLIC_SALTO"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "RONDADE_FLIC_SALTO",
+      "type": "tumbling_couru",
+      "nom": "Rondade flip salto groupé (round-off back handspring tuck)",
+      "description": "Rondade, flip(s) arrière, puis salto arrière groupé. Rien après le salto.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "RONDADE_FLIC"
+      ],
+      "variantes": [
+        "RONDADE_SALTO"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Le salto tendu (layout) et les vrilles ne figurent pas aux niveaux 1 à 3 dans notre lecture. Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "RONDADE_SALTO",
+      "type": "tumbling_couru",
+      "nom": "Rondade salto groupé (round-off tuck)",
+      "description": "Rondade directement suivie d'un salto arrière groupé.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "RONDADE"
+      ],
+      "variantes": [
+        "RONDADE_FLIC_SALTO"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "ROUE_SANS_MAINS",
+      "type": "tumbling_couru",
+      "nom": "Roue sans les mains (aerial)",
+      "description": "Roue réalisée en l'air sans poser les mains. Rien après.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [
+        "ROUE"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Le niveau exact des aerials est ambigu dans le règlement. Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "SALTO_AVANT",
+      "type": "tumbling_couru",
+      "nom": "Salto avant groupé (front tuck)",
+      "description": "Rotation avant en l'air, groupé. Seul un flip avant peut le précéder.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "tumbler": 1
+      },
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 12 du règlement IASF."
+    },
+    {
+      "code": "THIGH_STAND",
+      "type": "stunt",
+      "nom": "Appui sur cuisses (thigh stand)",
+      "description": "La flyer se tient debout sur les cuisses des bases, à hauteur de taille.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "SHOULDER_SIT",
+      "type": "stunt",
+      "nom": "Assise sur épaules (shoulder sit)",
+      "description": "La flyer est assise sur les épaules d'une base.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "base": 1,
+        "flyer": 1
+      },
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Au niveau 1, pas de spotter exigé pour ce stunt. Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "PREP",
+      "type": "stunt",
+      "nom": "Prep (mi-hauteur, deux pieds)",
+      "description": "La flyer se tient sur les deux pieds dans les mains des bases, à hauteur d'épaules.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "THIGH_STAND"
+      ],
+      "variantes": [
+        "EXTENSION",
+        "LIB_PREP"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "LIB_PREP",
+      "type": "stunt",
+      "nom": "Lib à mi-hauteur (liberty prep)",
+      "description": "Flyer sur une jambe à hauteur d'épaules, l'autre pied contre le genou.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "PREP"
+      ],
+      "variantes": [
+        "LIB_EXTENSION"
+      ],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Possible dès le niveau 1 si la flyer garde une connexion main ou bras supplémentaire avec une base (à confirmer). Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "EXTENSION",
+      "type": "stunt",
+      "nom": "Extension (deux pieds)",
+      "description": "Flyer sur les deux pieds, bras des bases tendus au-dessus de la tête.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "PREP"
+      ],
+      "variantes": [
+        "LIB_EXTENSION"
+      ],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Lecture incertaine : le règlement autorise au niveau 1 de passer par la position tendue ; le maintien en extension pourrait être permis dès le niveau 2. Point prioritaire à faire confirmer. Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "LIB_EXTENSION",
+      "type": "stunt",
+      "nom": "Lib en extension (liberty)",
+      "description": "Flyer sur une jambe, bras des bases tendus, l'autre pied contre le genou.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "EXTENSION",
+        "LIB_PREP"
+      ],
+      "variantes": [
+        "HEEL_STRETCH",
+        "ARABESQUE",
+        "SCORPION"
+      ],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Lecture incertaine (niveau 3 ou 4). En U12, pas de stunt tendu à une seule base. Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "HEEL_STRETCH",
+      "type": "stunt",
+      "nom": "Heel stretch",
+      "description": "Lib en extension avec la jambe libre tenue tendue sur le côté.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "LIB_EXTENSION"
+      ],
+      "variantes": [
+        "SCORPION"
+      ],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Même incertitude que la lib en extension. Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "ARABESQUE",
+      "type": "stunt",
+      "nom": "Arabesque",
+      "description": "Lib en extension avec la jambe libre tendue vers l'arrière.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "LIB_EXTENSION"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Même incertitude que la lib en extension. Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "SCORPION",
+      "type": "stunt",
+      "nom": "Scorpion",
+      "description": "Lib en extension, la jambe libre ramenée derrière la tête et tenue à la main.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "HEEL_STRETCH"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Même incertitude que la lib en extension. Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "DEMI_TOUR_PREP",
+      "type": "stunt",
+      "nom": "Montée avec demi-tour en prep",
+      "description": "Transition avec un demi-tour de la flyer pour arriver en prep.",
+      "niveau_min": 2,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "PREP"
+      ],
+      "variantes": [
+        "FULL_UP"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Niveau 1 : quart de tour au maximum. Lu en page 13 du règlement IASF."
+    },
+    {
+      "code": "FULL_UP",
+      "type": "stunt",
+      "nom": "Full up en extension (deux pieds)",
+      "description": "Montée avec un tour complet de la flyer jusqu'en extension sur deux pieds.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "EXTENSION",
+        "DEMI_TOUR_PREP"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 14 du règlement IASF."
+    },
+    {
+      "code": "LOG_ROLL",
+      "type": "stunt",
+      "nom": "Log roll (vrille complète du cradle au cradle)",
+      "description": "Rotation complète de la flyer à plat, lâchée depuis le cradle et rattrapée en cradle, sans autre figure.",
+      "niveau_min": 2,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "CRADLE_DROIT"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 14 du règlement IASF."
+    },
+    {
+      "code": "POP_DOWN",
+      "type": "stunt",
+      "nom": "Pop down",
+      "description": "Descente droite de la flyer au sol, aidée par les bases.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "CRADLE_DROIT",
+      "type": "stunt",
+      "nom": "Cradle droit",
+      "description": "Sortie de stunt : la flyer est lancée sans figure puis rattrapée en berceau.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "PREP"
+      ],
+      "variantes": [
+        "CRADLE_QUART",
+        "FULL_DOWN"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "CRADLE_QUART",
+      "type": "stunt",
+      "nom": "Cradle quart de tour",
+      "description": "Sortie en berceau avec un quart de tour.",
+      "niveau_min": 2,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "CRADLE_DROIT"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "FULL_DOWN",
+      "type": "stunt",
+      "nom": "Full down (sortie vrillée)",
+      "description": "Sortie avec un tour complet avant la réception en berceau.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 2,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "CRADLE_QUART"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Le niveau 3 autorise jusqu'à 1 1/4 de vrille depuis deux pieds ; formulation à confirmer. Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "PYRAMIDE_PREP",
+      "type": "pyramide",
+      "nom": "Pyramide à mi-hauteur",
+      "description": "Plusieurs stunts en prep reliés entre eux par les mains ou les bras.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "base": 4,
+        "back_spot": 2,
+        "flyer": 2
+      },
+      "prerequis": [
+        "PREP"
+      ],
+      "variantes": [
+        "PYRAMIDE_EXTENSION_TENUE"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 15 du règlement IASF."
+    },
+    {
+      "code": "PYRAMIDE_EXTENSION_TENUE",
+      "type": "pyramide",
+      "nom": "Pyramide avec extension tenue",
+      "description": "Une flyer en extension deux pieds, reliée par la main ou le bras à une flyer en prep ou plus bas.",
+      "niveau_min": 1,
+      "roles_requis": {
+        "base": 4,
+        "back_spot": 2,
+        "flyer": 2
+      },
+      "prerequis": [
+        "PYRAMIDE_PREP"
+      ],
+      "variantes": [
+        "PYRAMIDE_LIB_TENUE"
+      ],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Le lien avec la flyer voisine doit exister dès le départ et durer tout le temps. Lu en page 15 du règlement IASF."
+    },
+    {
+      "code": "PYRAMIDE_LIB_TENUE",
+      "type": "pyramide",
+      "nom": "Pyramide avec lib en extension tenue",
+      "description": "Une flyer en lib tendue, reliée par la main ou le bras à une flyer en prep ou plus bas.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 4,
+        "back_spot": 2,
+        "flyer": 2
+      },
+      "prerequis": [
+        "PYRAMIDE_EXTENSION_TENUE",
+        "LIB_EXTENSION"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Les flips tenus (braced flips) n'arrivent qu'au niveau 4. Lu en page 15 du règlement IASF."
+    },
+    {
+      "code": "BASKET_DROIT",
+      "type": "toss",
+      "nom": "Basket toss droit (straight ride)",
+      "description": "La flyer est lancée par 3 ou 4 bases et redescend droite, sans figure, rattrapée en berceau.",
+      "niveau_min": 2,
+      "roles_requis": {
+        "base": 3,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "CRADLE_DROIT"
+      ],
+      "variantes": [
+        "BASKET_TOE_TOUCH",
+        "BASKET_KICK"
+      ],
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "IASF_RULES_25_28",
+      "note": "Aucun toss au niveau 1. Le règlement ne dit pas en toutes lettres que le basket droit est le toss autorisé au niveau 2. Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "BASKET_TOE_TOUCH",
+      "type": "toss",
+      "nom": "Basket toe touch",
+      "description": "Basket avec un toe touch en l'air. Une seule figure au niveau 3.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 3,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "BASKET_DROIT"
+      ],
+      "variantes": [
+        "BASKET_KICK",
+        "BASKET_FULL"
+      ],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "BASKET_KICK",
+      "type": "toss",
+      "nom": "Basket kick",
+      "description": "Basket avec un grand battement de jambe en l'air.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 3,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "BASKET_DROIT"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "BASKET_FULL",
+      "type": "toss",
+      "nom": "Basket vrillé (full)",
+      "description": "Basket avec une vrille complète, sans autre figure.",
+      "niveau_min": 3,
+      "roles_requis": {
+        "base": 3,
+        "back_spot": 1,
+        "flyer": 1
+      },
+      "prerequis": [
+        "BASKET_DROIT"
+      ],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Niveau 3 : jusqu'à 1 1/4 de vrille et une seule figure. Lu en page 17 du règlement IASF."
+    },
+    {
+      "code": "TOE_TOUCH",
+      "type": "saut",
+      "nom": "Toe touch",
+      "description": "Saut jambes écartées à l'horizontale, bras en T.",
+      "niveau_min": 1,
+      "roles_requis": {},
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Les sauts ne sont pas limités par niveau dans notre lecture."
+    },
+    {
+      "code": "PIKE",
+      "type": "saut",
+      "nom": "Pike",
+      "description": "Saut jambes tendues serrées devant, buste vers les jambes.",
+      "niveau_min": 1,
+      "roles_requis": {},
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Les sauts ne sont pas limités par niveau dans notre lecture."
+    },
+    {
+      "code": "HERKIE",
+      "type": "saut",
+      "nom": "Herkie",
+      "description": "Saut une jambe tendue sur le côté, l'autre pliée vers le bas.",
+      "niveau_min": 1,
+      "roles_requis": {},
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Les sauts ne sont pas limités par niveau dans notre lecture."
+    },
+    {
+      "code": "HURDLER",
+      "type": "saut",
+      "nom": "Hurdler",
+      "description": "Saut une jambe tendue devant, l'autre pliée derrière.",
+      "niveau_min": 1,
+      "roles_requis": {},
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Les sauts ne sont pas limités par niveau dans notre lecture."
+    },
+    {
+      "code": "TUCK_JUMP",
+      "type": "saut",
+      "nom": "Tuck jump",
+      "description": "Saut genoux ramenés à la poitrine.",
+      "niveau_min": 1,
+      "roles_requis": {},
+      "prerequis": [],
+      "variantes": [],
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_RULES_25_28",
+      "note": "Les sauts ne sont pas limités par niveau dans notre lecture."
+    }
+  ]
+}

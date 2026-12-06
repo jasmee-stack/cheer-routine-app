@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MentionNonOfficielle } from "@/components/MentionNonOfficielle";
 
 export default function Accueil() {
@@ -12,6 +13,13 @@ export default function Accueil() {
       </header>
 
       <MentionNonOfficielle />
+
+      <Link
+        href="/bibliotheque"
+        className="flex min-h-12 items-center justify-center rounded-lg bg-violet-700 px-4 font-semibold text-white"
+      >
+        Bibliothèque de skills
+      </Link>
 
       <section className="flex flex-col gap-2">
         <h2 className="text-xl font-semibold">Périmètre de la première version</h2>
