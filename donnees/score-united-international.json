@@ -129,38 +129,6 @@
       "note": "Tableau mal extrait du PDF : l'ordre des colonnes est déduit, à vérifier visuellement."
     }
   ],
-  "scenarios": [
-    {
-      "code": "prudent",
-      "libelle": "Prudent"
-    },
-    {
-      "code": "realiste",
-      "libelle": "Réaliste"
-    },
-    {
-      "code": "optimiste",
-      "libelle": "Optimiste"
-    }
-  ],
-  "retraits_execution": {
-    "statut": "a_verifier",
-    "confiance": "moyenne",
-    "source": "CALIBRAGE_NCA_2026",
-    "note": "Points d'exécution perdus d'après les notes de 19 équipes (décembre 2026) : prudent = équipes du bas, réaliste = milieu, optimiste = meilleures équipes.",
-    "par_quantite": {
-      "building": {
-        "prudent": 2.2,
-        "realiste": 1.2,
-        "optimiste": 0.5
-      },
-      "tumbling": {
-        "prudent": 0.9,
-        "realiste": 0.55,
-        "optimiste": 0.25
-      }
-    }
-  },
   "categories": [
     {
       "code": "STUNT",
@@ -483,12 +451,7 @@
       "statut": "a_verifier",
       "confiance": "moyenne",
       "source": "USS_OVERALL_INT",
-      "note": "Difficulté de 0,5 à 2 et exécution de 0,5 à 2. Scénarios d'après les notes de 19 équipes (décembre 2026).",
-      "scenarios": {
-        "prudent": 1.8,
-        "realiste": 2.4,
-        "optimiste": 3.5
-      }
+      "note": "Difficulté de 0,5 à 2 et exécution de 0,5 à 2."
     },
     {
       "code": "FORMATIONS",
@@ -505,12 +468,7 @@
       "statut": "a_verifier",
       "confiance": "moyenne",
       "source": "USS_OVERALL_INT",
-      "note": "Départ à 5, retrait par formation ou transition imprécise. Le plancher de 3 est déduit de l'en-tête. Scénarios d'après les notes de 19 équipes (décembre 2026).",
-      "scenarios": {
-        "prudent": 4.2,
-        "realiste": 4.8,
-        "optimiste": 5
-      }
+      "note": "Départ à 5, retrait par formation ou transition imprécise. Le plancher de 3 est déduit de l'en-tête."
     },
     {
       "code": "CREATIVITE",
@@ -527,11 +485,6 @@
       "statut": "a_verifier",
       "confiance": "moyenne",
       "source": "USS_OVERALL_INT",
-      "scenarios": {
-        "prudent": 8.5,
-        "realiste": 8.8,
-        "optimiste": 9.5
-      },
       "note": "Scénarios d'après les notes de 19 équipes (décembre 2026)."
     },
     {
@@ -549,11 +502,6 @@
       "statut": "a_verifier",
       "confiance": "moyenne",
       "source": "USS_OVERALL_INT",
-      "scenarios": {
-        "prudent": 3.9,
-        "realiste": 4.2,
-        "optimiste": 4.6
-      },
       "note": "Scénarios d'après les notes de 19 équipes (décembre 2026)."
     }
   ]

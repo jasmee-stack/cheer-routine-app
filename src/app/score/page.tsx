@@ -19,7 +19,7 @@ export default function PageScore() {
         <h1 className="text-2xl font-bold">Estimer le score</h1>
         <p className="text-sm opacity-80">
           Ajoute les skills de ta routine, catégorie par catégorie, avec le nombre de groupes ou
-          d&apos;athlètes qui les réalisent. Le score se met à jour tout seul. Prochaine étape :
+          d&apos;athlètes qui les réalisent. L&apos;app calcule la difficulté, le score avec une exécution parfaite et te dit quoi ajouter pour aller chercher le maximum. Prochaine étape :
           l&apos;éditeur de routine en 8-counts remplira cet écran pour toi.
         </p>
       </header>

@@ -1,13 +1,11 @@
 // Estimation du score d'une routine : fonctions pures. Aucun barème ici :
-// paliers, seuils, bonus et retraits viennent des fichiers du dossier donnees/.
+// paliers, seuils et bonus viennent des fichiers du dossier donnees/.
 
 import { estAutorise, type Confiance, type Skill, type Source, type Statut, type TypeSkill } from "./bibliotheque";
 
-export type Scenario = "prudent" | "realiste" | "optimiste";
 export type TypeQuantite = "building" | "tumbling";
 /** « un » : au moins un groupe ou un athlète ; sinon, seuil lu dans le tableau des quantités. */
 export type NiveauQuantite = "un" | "majorite" | "la_plupart" | "max";
-export type Fourchette = Record<Scenario, number>;
 
 type Regle = { statut: Statut; confiance: Confiance; source: string; note?: string };
 
@@ -34,7 +32,7 @@ export type Categorie = Regle & {
         paliers: Palier[];
         bonus?: { participation: number; par_skill_avance: number; max_skills: number };
       }
-    | { mode: "jugement"; min: number; max: number; scenarios: Fourchette }
+    | { mode: "jugement"; min: number; max: number }
   );
 
 export type Quantite = Regle & {
@@ -47,8 +45,6 @@ export type Bareme = {
   date_effet: string;
   sources: Source[];
   quantites: Quantite[];
-  scenarios: { code: Scenario; libelle: string }[];
-  retraits_execution: Regle & { par_quantite: Record<TypeQuantite, Fourchette> };
   categories: Categorie[];
 };
 
@@ -65,9 +61,12 @@ export type ResultatCategorie = {
   code: string;
   nom: string;
   plafond: number;
-  /** Absent si la catégorie est non déterminable. */
-  score?: Fourchette;
+  /** Catégories calculées : difficulté obtenue d'après les skills saisis. */
   difficulte?: { points: number; max: number; palier?: string; bonus: number };
+  /** Score de la catégorie si l'exécution (ou la note des juges) est parfaite. Absent si non déterminable. */
+  parfait?: number;
+  /** Ce qu'il faut ajouter pour atteindre la difficulté maximale. */
+  conseils: string[];
   confiance: Confiance;
   non_determinable?: string;
   notes: string[];
@@ -75,7 +74,10 @@ export type ResultatCategorie = {
 
 export type Resultat = {
   categories: ResultatCategorie[];
-  total?: Fourchette;
+  /** Somme des difficultés calculées, sur leur maximum. */
+  difficulte: { points: number; max: number };
+  /** Score global avec une exécution parfaite. Absent si une catégorie est non déterminable. */
+  parfait?: number;
   plafond: number;
   confiance: Confiance;
   quantite?: Quantite;
@@ -83,11 +85,10 @@ export type Resultat = {
 };
 
 const arrondi = (n: number) => Math.round(n * 100) / 100;
+const nombre = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
 const ORDRE: Confiance[] = ["faible", "moyenne", "elevee"];
 const confianceMin = (...c: Confiance[]) => ORDRE[Math.min(...c.map((x) => ORDRE.indexOf(x)))];
-const SCENARIOS: Scenario[] = ["prudent", "realiste", "optimiste"];
-const fourchette = (f: (s: Scenario) => number) =>
-  Object.fromEntries(SCENARIOS.map((s) => [s, arrondi(f(s))])) as Fourchette;
+const UNITE: Record<TypeQuantite, string> = { building: "groupes", tumbling: "athlètes" };
 
 /** RM-04 : une règle brouillon ou incohérente n'est pas utilisée. */
 const utilisable = (r: Regle) => r.statut === "verifiee" || r.statut === "a_verifier";
@@ -103,18 +104,17 @@ export function estimerScore(bareme: Bareme, skills: Skill[], entree: Entree): R
     (q) => entree.effectif >= q.effectif.min && entree.effectif <= q.effectif.max,
   );
   if (!quantite) alertes.push(`Aucun tableau de quantités pour ${entree.effectif} athlètes.`);
-  const retraits = bareme.retraits_execution;
 
   const categories = bareme.categories
     .filter((c) => c.niveaux.includes(entree.niveau))
     .map((c): ResultatCategorie => {
       const plafond = c.mode === "calcule" ? c.difficulte_max + c.execution_max : c.max;
-      const regles: Regle[] = c.mode === "calcule" ? [c, retraits] : [c];
-      const base = { code: c.code, nom: c.nom, plafond, notes: regles.flatMap((r) => r.note ?? []) };
-      const confiance = confianceMin(...regles.map(confianceDe));
-      if (!regles.every(utilisable))
+      const base = { code: c.code, nom: c.nom, plafond, conseils: [], notes: c.note ? [c.note] : [] };
+      const confiance = confianceDe(c);
+      if (!utilisable(c))
         return { ...base, confiance: "faible", non_determinable: "Règle non validée ou contradictoire." };
-      if (c.mode === "jugement") return { ...base, confiance, score: c.scenarios };
+      if (c.mode === "jugement") return { ...base, confiance, parfait: c.max };
+      if (!quantite) return { ...base, confiance: "faible", non_determinable: "Effectif hors des tableaux de quantités." };
 
       // Seuls comptent les skills connus, du bon type et autorisés au niveau (RM-07).
       const elements = (entree.elements[c.code] ?? []).filter((e) => {
@@ -129,37 +129,55 @@ export function estimerScore(bareme: Bareme, skills: Skill[], entree: Entree): R
         }
         return e.nombre > 0;
       });
-      if (elements.length === 0)
-        return { ...base, confiance, difficulte: { points: 0, max: c.difficulte_max, bonus: 0 }, score: fourchette(() => 0) };
-      if (!quantite) return { ...base, confiance: "faible", non_determinable: "Effectif hors des tableaux de quantités." };
 
+      const seuilDe = (n: NiveauQuantite) => seuil(quantite, c.quantite, n);
       const atteint = (n: NiveauQuantite, liste = elements) =>
-        new Set(liste.filter((e) => e.nombre >= seuil(quantite, c.quantite, n)).map((e) => e.skill)).size;
+        new Set(liste.filter((e) => e.nombre >= seuilDe(n)).map((e) => e.skill)).size;
       const palier = c.paliers
         .filter((p) => atteint(p.exige.quantite) >= p.exige.skills)
         .reduce<Palier | undefined>((m, p) => (!m || p.points > m.points ? p : m), undefined);
       const b = c.bonus;
       const avances = atteint("la_plupart", elements.filter((e) => e.avance));
-      const bonus = !b
-        ? 0
-        : (avances > 0 || atteint("max") > 0 ? b.participation : 0) + Math.min(avances, b.max_skills) * b.par_skill_avance;
+      const participation = b && (avances > 0 || atteint("max") > 0) ? b.participation : 0;
+      const bonus = participation + (b ? Math.min(avances, b.max_skills) * b.par_skill_avance : 0);
       const difficulte = arrondi(Math.min(c.difficulte_max, (palier?.points ?? 0) + bonus));
-      const execution = (s: Scenario) => Math.max(0, c.execution_max - retraits.par_quantite[c.quantite][s]);
+
+      // Conseils : palier le plus haut, puis bonus, puis ce que l'app ne sait pas encore saisir.
+      const conseils: string[] = [];
+      const meilleur = c.paliers.reduce((m, p) => (p.points > m.points ? p : m));
+      if (palier !== meilleur) {
+        const manque = meilleur.exige.skills - atteint(meilleur.exige.quantite);
+        conseils.push(
+          `Vise « ${meilleur.libelle} » (${nombre(meilleur.points)} pts) : il faut ${meilleur.exige.skills} skill(s) différent(s) réalisé(s) chacun par au moins ${seuilDe(meilleur.exige.quantite)} ${UNITE[c.quantite]}. Il t'en manque ${manque}.`,
+        );
+      }
+      if (b && avances < b.max_skills)
+        conseils.push(
+          `Bonus : chaque skill avancé réalisé par au moins ${seuilDe("la_plupart")} ${UNITE[c.quantite]} rapporte ${nombre(b.par_skill_avance)} pt (jusqu'à ${b.max_skills})${participation ? "" : `, plus ${nombre(b.participation)} pt de participation`}. Tu en as ${avances}.`,
+        );
+      if (conseils.length === 0 && difficulte < c.difficulte_max)
+        conseils.push("Les points restants demandent des éléments que l'app ne sait pas encore saisir (skills élite, structures…).");
+      if (difficulte >= c.difficulte_max) conseils.push("Difficulté maximale atteinte.");
+
       return {
         ...base,
+        conseils,
         confiance: confianceMin(confiance, confianceDe(quantite)),
         difficulte: { points: difficulte, max: c.difficulte_max, palier: palier?.libelle, bonus: arrondi(bonus) },
-        score: fourchette((s) => difficulte + execution(s)),
+        // Sans skill présenté, pas d'exécution à noter.
+        parfait: elements.length ? arrondi(difficulte + c.execution_max) : 0,
       };
     });
 
   const nonDeterminables = categories.filter((c) => c.non_determinable);
   nonDeterminables.forEach((c) => alertes.push(`${c.nom} : non déterminable. ${c.non_determinable}`));
+  const somme = (f: (c: ResultatCategorie) => number) => arrondi(categories.reduce((t, c) => t + f(c), 0));
 
   return {
     categories,
-    total: nonDeterminables.length ? undefined : fourchette((s) => categories.reduce((t, c) => t + c.score![s], 0)),
-    plafond: arrondi(categories.reduce((t, c) => t + c.plafond, 0)),
+    difficulte: { points: somme((c) => c.difficulte?.points ?? 0), max: somme((c) => c.difficulte?.max ?? 0) },
+    parfait: nonDeterminables.length ? undefined : somme((c) => c.parfait!),
+    plafond: somme((c) => c.plafond),
     confiance: confianceMin(...categories.map((c) => c.confiance), quantite ? confianceDe(quantite) : "faible"),
     quantite,
     alertes,
@@ -170,15 +188,13 @@ export function estimerScore(bareme: Bareme, skills: Skill[], entree: Entree): R
 export function validerBareme(b: Bareme): string[] {
   const sources = new Set(b.sources.map((s) => s.id));
   const regles: [string, Regle][] = [
-    ["retraits_execution", b.retraits_execution],
     ...b.quantites.map((q): [string, Regle] => [`quantites ${q.effectif.min}-${q.effectif.max}`, q]),
     ...b.categories.map((c): [string, Regle] => [c.code, c]),
   ];
   const codes = b.categories.map((c) => c.code);
   const bornesInvalides = (c: Categorie) =>
     c.mode === "jugement"
-      ? !(c.min <= c.scenarios.prudent && c.scenarios.prudent <= c.scenarios.realiste &&
-          c.scenarios.realiste <= c.scenarios.optimiste && c.scenarios.optimiste <= c.max)
+      ? c.min > c.max
       : c.difficulte_max < 0 || c.execution_max < 0 || c.paliers.some((p) => p.points > c.difficulte_max);
   return [
     ...regles.filter(([, r]) => !sources.has(r.source)).map(([nom, r]) => `${nom} : source inconnue ${r.source}`),

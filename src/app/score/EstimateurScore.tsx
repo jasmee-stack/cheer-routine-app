@@ -72,21 +72,21 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
       </section>
 
       <section aria-label="Score estimé" className="sticky top-0 z-10 rounded-lg border border-violet-300 bg-violet-50 px-4 py-3 text-violet-950 shadow-sm">
-        {r.total ? (
-          <>
-            <p className="text-sm">Score estimé (scénario réaliste)</p>
-            <p className="text-3xl font-bold" aria-live="polite">
-              {nombre(r.total.realiste)} <span className="text-base font-normal">/ {nombre(r.plafond)}</span>
-            </p>
-            <p className="text-sm">
-              Entre {nombre(r.total.prudent)} (prudent) et {nombre(r.total.optimiste)} (optimiste)
-            </p>
-          </>
-        ) : (
-          <p className="font-semibold">Score non déterminable : une règle doit d&apos;abord être vérifiée.</p>
-        )}
+        <p className="text-sm">Difficulté de ta routine</p>
+        <p className="text-3xl font-bold" aria-live="polite">
+          {nombre(r.difficulte.points)} <span className="text-base font-normal">/ {nombre(r.difficulte.max)}</span>
+        </p>
+        <p className="mt-1 text-sm">
+          {r.parfait !== undefined ? (
+            <>
+              Score global avec une exécution parfaite : <strong>{nombre(r.parfait)}</strong> / {nombre(r.plafond)}
+            </>
+          ) : (
+            "Score global non déterminable : une règle doit d'abord être vérifiée."
+          )}
+        </p>
         <p className="mt-1 text-xs opacity-80">
-          {CONFIANCE[r.confiance]} · {bareme.version} · avant déductions
+          {CONFIANCE[r.confiance]} · {bareme.version} · avant déductions · danse, formations, créativité et showmanship comptés au maximum
         </p>
       </section>
 
@@ -106,7 +106,13 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="font-semibold">{res.nom}</h2>
                 <span className="shrink-0 text-sm">
-                  {res.score ? <strong>{nombre(res.score.realiste)}</strong> : "?"} / {nombre(res.plafond)}
+                  {res.difficulte ? (
+                    <>
+                      <strong>{nombre(res.difficulte.points)}</strong> / {nombre(res.difficulte.max)} en difficulté
+                    </>
+                  ) : (
+                    <>Jusqu&apos;à {nombre(res.plafond)}</>
+                  )}
                 </span>
               </div>
 
@@ -188,20 +194,24 @@ export function EstimateurScore({ bareme, skills }: { bareme: Bareme; skills: Sk
               <div className="text-sm">
                 {res.difficulte && liste.length > 0 && (
                   <p>
-                    Difficulté reconnue : {res.difficulte.palier ?? "aucun palier atteint"}
-                    {res.difficulte.bonus > 0 && `, bonus ${nombre(res.difficulte.bonus)}`} ({nombre(res.difficulte.points)} /{" "}
-                    {nombre(res.difficulte.max)})
+                    Reconnu : {res.difficulte.palier ?? "aucun palier atteint"}
+                    {res.difficulte.bonus > 0 && `, bonus ${nombre(res.difficulte.bonus)}`}.
                   </p>
                 )}
-                {res.score && liste.length > 0 && (
-                  <p>
-                    Fourchette : {nombre(res.score.prudent)} à {nombre(res.score.optimiste)}
-                  </p>
-                )}
-                {cat.mode === "jugement" && res.score && (
+                {res.parfait !== undefined && (
                   <p className="opacity-80">
-                    Note des juges, sans skill à saisir : de {nombre(res.score.prudent)} à {nombre(res.score.optimiste)}.
+                    {cat.mode === "jugement"
+                      ? "Note des juges, sans skill à saisir : comptée au maximum."
+                      : `Avec une exécution parfaite : ${nombre(res.parfait)} / ${nombre(res.plafond)}.`}
                   </p>
+                )}
+                {res.conseils.length > 0 && (
+                  <div className="mt-2 rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-emerald-950">
+                    <p className="font-semibold">Conseil</p>
+                    <ul className="flex flex-col gap-1">
+                      {res.conseils.map((c) => <li key={c}>{c}</li>)}
+                    </ul>
+                  </div>
                 )}
                 {res.non_determinable && <p className="text-red-800">{res.non_determinable}</p>}
               </div>

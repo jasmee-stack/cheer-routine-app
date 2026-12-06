@@ -31,7 +31,7 @@ const TUMB: Categorie = {
 };
 const JUG: Categorie = {
   ...regle, code: "TEST_JUG", nom: "Jug", juge: "J", niveaux: [1, 2], mode: "jugement",
-  min: 1, max: 5, scenarios: { prudent: 2, realiste: 3, optimiste: 4 },
+  min: 1, max: 5,
 };
 
 const TEST_BAREME: Bareme = {
@@ -49,14 +49,6 @@ const TEST_BAREME: Bareme = {
       tumbling: { majorite: 4, la_plupart: 5, max: 6 },
     },
   ],
-  scenarios: [],
-  retraits_execution: {
-    ...regle,
-    par_quantite: {
-      building: { prudent: 3, realiste: 2, optimiste: 1 },
-      tumbling: { prudent: 1, realiste: 0.5, optimiste: 0 },
-    },
-  },
   categories: [BUILD, TUMB, JUG],
 };
 
@@ -70,7 +62,7 @@ describe("estimerScore", () => {
     // 2 skills différents par 2 groupes = « la plupart » dans le tableau fictif.
     const r = estimer(1, { TEST_BUILD: [el("TEST_S1", 2), el("TEST_S2", 2)] });
     expect(cat(r, "TEST_BUILD").difficulte).toMatchObject({ points: 6, palier: "2 skills par la plupart", bonus: 0 });
-    expect(cat(r, "TEST_BUILD").score).toEqual({ prudent: 13, realiste: 14, optimiste: 15 });
+    expect(cat(r, "TEST_BUILD").parfait).toBe(16);
   });
 
   test("un même skill répété ne compte qu'une fois", () => {
@@ -84,10 +76,11 @@ describe("estimerScore", () => {
     expect(cat(r, "TEST_BUILD").difficulte).toMatchObject({ points: 8, bonus: 2 });
   });
 
-  test("le total additionne les catégories du niveau, plafond compris", () => {
+  test("difficulté totale, puis score avec exécution parfaite", () => {
     const r = estimer(2, { TEST_BUILD: [el("TEST_S1", 1)], TEST_TUMB: [el("TEST_T1", 1)] });
-    // B : 4 + exécution (7/8/9) ; T : 0,5 + (1/1,5/2) ; Jug : 2/3/4
-    expect(r.total).toEqual({ prudent: 14.5, realiste: 17, optimiste: 19.5 });
+    expect(r.difficulte).toEqual({ points: 4.5, max: 12 });
+    // B : 4 + 10 ; T : 0,5 + 2 ; Jug : 5 (maximum)
+    expect(r.parfait).toBe(21.5);
     expect(r.plafond).toBe(29);
     expect(r.alertes).toEqual([]);
   });
@@ -95,7 +88,7 @@ describe("estimerScore", () => {
   test("sans élément, une catégorie ne rapporte rien", () => {
     const r = estimer(1, {});
     expect(r.categories.map((c) => c.code)).toEqual(["TEST_BUILD", "TEST_JUG"]);
-    expect(cat(r, "TEST_BUILD").score).toEqual({ prudent: 0, realiste: 0, optimiste: 0 });
+    expect(cat(r, "TEST_BUILD").parfait).toBe(0);
   });
 
   test("un skill au-dessus du niveau ne compte pas et déclenche une alerte", () => {
@@ -105,15 +98,15 @@ describe("estimerScore", () => {
   });
 
   test("propriété : ajouter un élément ne baisse jamais le score", () => {
-    const avant = estimer(1, { TEST_BUILD: [el("TEST_S1", 1)] }).total!.realiste;
-    const apres = estimer(1, { TEST_BUILD: [el("TEST_S1", 1), el("TEST_S2", 2, true)] }).total!.realiste;
+    const avant = estimer(1, { TEST_BUILD: [el("TEST_S1", 1)] }).parfait!;
+    const apres = estimer(1, { TEST_BUILD: [el("TEST_S1", 1), el("TEST_S2", 2, true)] }).parfait!;
     expect(apres).toBeGreaterThanOrEqual(avant);
   });
 
   test("règle contradictoire : catégorie et total non déterminables", () => {
     const r = estimer(1, {}, 6, { ...TEST_BAREME, categories: [{ ...BUILD, statut: "incoherente" }, JUG] });
     expect(cat(r, "TEST_BUILD").non_determinable).toBeDefined();
-    expect(r.total).toBeUndefined();
+    expect(r.parfait).toBeUndefined();
   });
 
   test("effectif sans tableau de quantités : alerte et confiance faible", () => {
@@ -129,6 +122,29 @@ describe("estimerScore", () => {
   });
 });
 
+describe("conseils", () => {
+  test("indique ce qui manque pour le palier le plus haut et le bonus", () => {
+    const r = estimer(1, { TEST_BUILD: [el("TEST_S1", 2)] });
+    expect(cat(r, "TEST_BUILD").conseils).toEqual([
+      "Vise « 2 skills par la plupart » (6 pts) : il faut 2 skill(s) différent(s) réalisé(s) chacun par au moins 2 groupes. Il t'en manque 1.",
+      "Bonus : chaque skill avancé réalisé par au moins 2 groupes rapporte 0,5 pt (jusqu'à 2), plus 1 pt de participation. Tu en as 0.",
+    ]);
+  });
+
+  test("dit quand la difficulté maximale est atteinte", () => {
+    const r = estimer(2, { TEST_TUMB: [el("TEST_T1", 1)] }, 6, {
+      ...TEST_BAREME,
+      categories: [{ ...TUMB, difficulte_max: 0.5 } as Categorie],
+    });
+    expect(cat(r, "TEST_TUMB").conseils).toEqual(["Difficulté maximale atteinte."]);
+  });
+
+  test("signale les points que l'app ne sait pas encore saisir", () => {
+    const r = estimer(2, { TEST_TUMB: [el("TEST_T1", 1)] });
+    expect(cat(r, "TEST_TUMB").conseils[0]).toMatch(/pas encore saisir/);
+  });
+});
+
 describe("validerBareme", () => {
   test("accepte un barème cohérent", () => {
     expect(validerBareme(TEST_BAREME)).toEqual([]);
@@ -137,7 +153,7 @@ describe("validerBareme", () => {
   test("signale source inconnue, doublon et bornes invalides", () => {
     const erreurs = validerBareme({
       ...TEST_BAREME,
-      categories: [JUG, { ...JUG, source: "TEST_INCONNUE", scenarios: { prudent: 4, realiste: 3, optimiste: 2 } }],
+      categories: [JUG, { ...JUG, source: "TEST_INCONNUE", min: 6 }],
     });
     expect(erreurs).toEqual([
       "TEST_JUG : source inconnue TEST_INCONNUE",
