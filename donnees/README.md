@@ -12,3 +12,4 @@ Pour mettre à jour une saison, on modifie ces fichiers, pas le code.
 - `divisions-international.json` : U12, U16, U18 International (niveaux, effectif, durée, années de naissance), d'après la grille d'âge IASF 2026-27 provisoire.
 
 Tout est en statut `a_verifier` tant qu'un juge expert n'a pas relu. Les notes signalent les lectures incertaines. Le test `src/moteur/bibliotheque.test.ts` contrôle la cohérence de ces fichiers (codes en double, sources, liens).
+- `score-united-international.json` : barème d'estimation United Scoring International 2026-2027 (niveaux 1 à 3). Les plafonds par catégorie viennent des feuilles de score ; les points par palier de difficulté et les retraits d'exécution par scénario sont des hypothèses internes (source `HYPOTHESE_INTERNE`), à calibrer avec de vraies feuilles de score. Le test `src/moteur/score.test.ts` contrôle sa cohérence.

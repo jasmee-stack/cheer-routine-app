@@ -1,0 +1,252 @@
+{
+  "referentiel": "UNITED_SCORING_INTERNATIONAL",
+  "version": "2026-2027",
+  "date_effet": "2026-09-01",
+  "sources": [
+    {
+      "id": "USS_MASTER_L2_7",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Master Score Sheet International, niveaux 2 à 7",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/06/United-Scoring-System-MasterSS-International-06.09.26.pdf",
+      "version_document": "09/06/2026",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_MASTER_L1",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Master Score Sheet International, niveau 1",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/06/United-Scoring-System-MasterSS-International-L1.pdf",
+      "version_document": "2026/06",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_RUBRIC_INT",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Rubric International niveaux 1 à 4 (hors USA)",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/08/26-27-United-Scoring-Rubric-NON-US-Level-1-4-International-All-Girl.pdf",
+      "version_document": "08.05.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_EUROPE",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Europe Additional Information",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/10/Europe-Additional-Info.pdf",
+      "version_document": "09.01.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_EXECUTION_INT",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Execution International",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/10/26-27-United-Scoring-Execution-International.pdf",
+      "version_document": "10.15.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_OVERALL_INT",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Overall International",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/10/26-27-United-Scoring-Overall-International.pdf",
+      "version_document": "10.15.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "HYPOTHESE_INTERNE",
+      "organisme": "Cheer Routine App",
+      "titre": "Hypothèse de travail, à calibrer avec de vraies feuilles de score",
+      "url": "https://github.com/jasmee-stack/cheer-routine-app/blob/main/donnees/README.md",
+      "version_document": "1",
+      "lu_le": "2026-12-06"
+    }
+  ],
+  "paliers_difficulte": {
+    "statut": "a_verifier",
+    "confiance": "faible",
+    "source": "HYPOTHESE_INTERNE",
+    "note": "La rubric note la difficulté selon le nombre d'athlètes ou de groupes qui réalisent des skills du niveau. Les points exacts de chaque palier n'ont pas pu être lus : la part de la difficulté accordée à chaque palier est une hypothèse à calibrer.",
+    "paliers": [
+      { "code": "aucun", "libelle": "Personne", "part": 0 },
+      { "code": "moins_majorite", "libelle": "Moins que la majorité", "part": 0.4 },
+      { "code": "majorite", "libelle": "La majorité", "part": 0.6 },
+      { "code": "la_plupart", "libelle": "La plupart", "part": 0.8 },
+      { "code": "max", "libelle": "Presque toute l'équipe", "part": 1 }
+    ]
+  },
+  "quantites": [
+    {
+      "effectif": { "min": 10, "max": 15 },
+      "building": { "majorite": 2, "la_plupart": 3, "max": 4 },
+      "tumbling": { "majorite": 8, "la_plupart": 9, "max": 13 },
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_EUROPE"
+    },
+    {
+      "effectif": { "min": 16, "max": 24 },
+      "building": { "majorite": 3, "la_plupart": 4, "max": 5 },
+      "tumbling": { "majorite": 11, "la_plupart": 12, "max": 18 },
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "USS_RUBRIC_INT",
+      "note": "Tableau mal extrait du PDF : l'ordre des colonnes est déduit, à vérifier visuellement."
+    },
+    {
+      "effectif": { "min": 25, "max": 30 },
+      "building": { "majorite": 4, "la_plupart": 5, "max": 6 },
+      "tumbling": { "majorite": 14, "la_plupart": 15, "max": 23 },
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "USS_RUBRIC_INT",
+      "note": "Tableau mal extrait du PDF : l'ordre des colonnes est déduit, à vérifier visuellement."
+    }
+  ],
+  "scenarios": [
+    { "code": "prudent", "libelle": "Prudent" },
+    { "code": "realiste", "libelle": "Réaliste" },
+    { "code": "optimiste", "libelle": "Optimiste" }
+  ],
+  "retraits_execution": {
+    "statut": "a_verifier",
+    "confiance": "faible",
+    "source": "HYPOTHESE_INTERNE",
+    "note": "Les juges retirent des points d'exécution par critère (0,3 à 0,7 en stunts et pyramides, 0,2 à 0,4 en tumbling, tosses et sauts). Le nombre de retraits par scénario est une hypothèse à calibrer.",
+    "par_quantite": {
+      "building": { "prudent": 3, "realiste": 1.5, "optimiste": 0.5 },
+      "tumbling": { "prudent": 0.8, "realiste": 0.4, "optimiste": 0.2 }
+    }
+  },
+  "categories": [
+    {
+      "code": "STUNT",
+      "nom": "Stunts",
+      "juge": "Building",
+      "niveaux": [1, 2, 3],
+      "mode": "calcule",
+      "quantite": "building",
+      "difficulte_max": 15,
+      "execution_max": 15,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_MASTER_L2_7",
+      "note": "Partage 15 + 15 lu sur la feuille, ligne non identifiée avec certitude."
+    },
+    {
+      "code": "PYRAMIDE",
+      "nom": "Pyramides",
+      "juge": "Building",
+      "niveaux": [1, 2, 3],
+      "mode": "calcule",
+      "quantite": "building",
+      "difficulte_max": 15,
+      "execution_max": 15,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_MASTER_L2_7",
+      "note": "Partage 15 + 15 lu sur la feuille, ligne non identifiée avec certitude."
+    },
+    {
+      "code": "TOSS",
+      "nom": "Tosses",
+      "juge": "Building",
+      "niveaux": [2, 3],
+      "mode": "calcule",
+      "quantite": "building",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "USS_MASTER_L2_7",
+      "note": "Absent au niveau 1. Ligne non lue sur la feuille : 2 + 2 déduit du total de 100 points."
+    },
+    {
+      "code": "TUMBLING_DEBOUT",
+      "nom": "Tumbling debout",
+      "juge": "Tumbling",
+      "niveaux": [1, 2, 3],
+      "mode": "calcule",
+      "quantite": "tumbling",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_MASTER_L2_7"
+    },
+    {
+      "code": "TUMBLING_COURU",
+      "nom": "Tumbling couru",
+      "juge": "Tumbling",
+      "niveaux": [1, 2, 3],
+      "mode": "calcule",
+      "quantite": "tumbling",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_MASTER_L2_7"
+    },
+    {
+      "code": "SAUTS",
+      "nom": "Sauts",
+      "juge": "Tumbling",
+      "niveaux": [1, 2, 3],
+      "mode": "calcule",
+      "quantite": "tumbling",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_MASTER_L2_7"
+    },
+    {
+      "code": "DANSE",
+      "nom": "Danse",
+      "juge": "Overall",
+      "niveaux": [1, 2, 3],
+      "mode": "jugement",
+      "min": 1,
+      "max": 4,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT",
+      "note": "Difficulté de 0,5 à 2 et exécution de 0,5 à 2."
+    },
+    {
+      "code": "FORMATIONS",
+      "nom": "Formations et transitions",
+      "juge": "Overall",
+      "niveaux": [1, 2, 3],
+      "mode": "jugement",
+      "min": 3,
+      "max": 5,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT",
+      "note": "Départ à 5, retrait par formation ou transition imprécise. Le plancher de 3 est déduit de l'en-tête."
+    },
+    {
+      "code": "CREATIVITE",
+      "nom": "Créativité de la routine",
+      "juge": "Moyenne de 3 juges",
+      "niveaux": [1, 2, 3],
+      "mode": "jugement",
+      "min": 8,
+      "max": 10,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT"
+    },
+    {
+      "code": "SHOWMANSHIP",
+      "nom": "Showmanship / performance",
+      "juge": "Moyenne de 3 juges",
+      "niveaux": [1, 2, 3],
+      "mode": "jugement",
+      "min": 3.5,
+      "max": 5,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT"
+    }
+  ]
+}
