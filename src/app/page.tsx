@@ -21,6 +21,13 @@ export default function Accueil() {
         Bibliothèque de skills
       </Link>
 
+      <Link
+        href="/score"
+        className="flex min-h-12 items-center justify-center rounded-lg border-2 border-violet-700 px-4 font-semibold text-violet-700"
+      >
+        Estimer le score
+      </Link>
+
       <section className="flex flex-col gap-2">
         <h2 className="text-xl font-semibold">Périmètre de la première version</h2>
         <ul className="list-disc pl-5">

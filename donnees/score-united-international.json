@@ -1,0 +1,580 @@
+{
+  "referentiel": "UNITED_SCORING_INTERNATIONAL",
+  "version": "2026-2027",
+  "date_effet": "2026-09-01",
+  "sources": [
+    {
+      "id": "USS_MASTER_L2_7",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Master Score Sheet International, niveaux 2 à 7",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/06/United-Scoring-System-MasterSS-International-06.09.26.pdf",
+      "version_document": "09/06/2026",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_MASTER_L1",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Master Score Sheet International, niveau 1",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/06/United-Scoring-System-MasterSS-International-L1.pdf",
+      "version_document": "2026/06",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_RUBRIC_INT",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Rubric International niveaux 1 à 4 (hors USA)",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/08/26-27-United-Scoring-Rubric-NON-US-Level-1-4-International-All-Girl.pdf",
+      "version_document": "08.05.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_EUROPE",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Europe Additional Information",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/10/Europe-Additional-Info.pdf",
+      "version_document": "09.01.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_EXECUTION_INT",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Execution International",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/10/26-27-United-Scoring-Execution-International.pdf",
+      "version_document": "10.15.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_OVERALL_INT",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Overall International",
+      "url": "https://www.unitedscoringpartners.com/wp-content/uploads/2026/10/26-27-United-Scoring-Overall-International.pdf",
+      "version_document": "10.15.26",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "HYPOTHESE_INTERNE",
+      "organisme": "Cheer Routine App",
+      "titre": "Hypothèse de travail, à calibrer avec de vraies feuilles de score",
+      "url": "https://github.com/jasmee-stack/cheer-routine-app/blob/main/donnees/README.md",
+      "version_document": "1",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "CALIBRAGE_NCA_2026",
+      "organisme": "Cheer Routine App",
+      "titre": "Calibrage sur des feuilles de score réelles (NCA Classic Paris, décembre 2026 : 3 équipes, moyennes de 19 équipes en U12 L2, U16 L2, U18 L3)",
+      "url": "https://github.com/jasmee-stack/cheer-routine-app/blob/main/donnees/README.md",
+      "version_document": "1",
+      "lu_le": "2026-12-06"
+    },
+    {
+      "id": "USS_LEVEL_APPROPRIATE",
+      "organisme": "United Scoring Partners (Varsity)",
+      "titre": "Level Appropriate Documents International, niveaux 1 à 3",
+      "url": "https://www.unitedscoringpartners.com/international/",
+      "version_document": "10.15.26",
+      "lu_le": "2026-12-06"
+    }
+  ],
+  "quantites": [
+    {
+      "effectif": {
+        "min": 10,
+        "max": 15
+      },
+      "building": {
+        "majorite": 2,
+        "la_plupart": 3,
+        "max": 4
+      },
+      "tumbling": {
+        "majorite": 8,
+        "la_plupart": 9,
+        "max": 13
+      },
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_EUROPE"
+    },
+    {
+      "effectif": {
+        "min": 16,
+        "max": 24
+      },
+      "building": {
+        "majorite": 3,
+        "la_plupart": 4,
+        "max": 5
+      },
+      "tumbling": {
+        "majorite": 11,
+        "la_plupart": 12,
+        "max": 18
+      },
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "USS_RUBRIC_INT",
+      "note": "Tableau mal extrait du PDF : l'ordre des colonnes est déduit, à vérifier visuellement."
+    },
+    {
+      "effectif": {
+        "min": 25,
+        "max": 30
+      },
+      "building": {
+        "majorite": 4,
+        "la_plupart": 5,
+        "max": 6
+      },
+      "tumbling": {
+        "majorite": 14,
+        "la_plupart": 15,
+        "max": 23
+      },
+      "statut": "a_verifier",
+      "confiance": "faible",
+      "source": "USS_RUBRIC_INT",
+      "note": "Tableau mal extrait du PDF : l'ordre des colonnes est déduit, à vérifier visuellement."
+    }
+  ],
+  "categories": [
+    {
+      "code": "STUNT",
+      "nom": "Stunts",
+      "juge": "Building",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "calcule",
+      "quantite": "building",
+      "difficulte_max": 15,
+      "execution_max": 15,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "CALIBRAGE_NCA_2026",
+      "note": "Valeurs 10,5 et 11 et bonus (0,3 par skill avancé, 0,5 de participation) lus sur de vraies feuilles. 9 et 10 observés, mais leur palier exact est déduit. 4 points de bonus vus chez les meilleures équipes. Les skills élite ne sont pas encore saisis.",
+      "paliers": [
+        {
+          "code": "moins_3",
+          "libelle": "1 ou 2 skills du niveau par la plupart",
+          "points": 9.0,
+          "exige": {
+            "skills": 1,
+            "quantite": "la_plupart"
+          }
+        },
+        {
+          "code": "3_skills",
+          "libelle": "3 skills différents du niveau par la plupart",
+          "points": 10.0,
+          "exige": {
+            "skills": 3,
+            "quantite": "la_plupart"
+          }
+        },
+        {
+          "code": "4_skills",
+          "libelle": "4 skills différents du niveau par la plupart",
+          "points": 10.5,
+          "exige": {
+            "skills": 4,
+            "quantite": "la_plupart"
+          }
+        },
+        {
+          "code": "5_skills",
+          "libelle": "5 skills différents du niveau par la plupart",
+          "points": 11.0,
+          "exige": {
+            "skills": 5,
+            "quantite": "la_plupart"
+          }
+        }
+      ],
+      "bonus": {
+        "participation": 0.5,
+        "par_skill_avance": 0.3,
+        "max_skills": 5
+      },
+      "types_skill": [
+        "stunt"
+      ],
+      "avances": {
+        "statut": "a_verifier",
+        "confiance": "faible",
+        "source": "USS_LEVEL_APPROPRIATE",
+        "note": "Skills avancés par niveau, d'après les documents Level Appropriate 2026-27 de United Scoring (tableaux mal extraits du PDF) et une vraie feuille de score. À faire relire par un juge.",
+        "par_niveau": {
+          "1": [
+            "CRADLE_DROIT"
+          ],
+          "2": [
+            "CRADLE_DROIT",
+            "CRADLE_QUART",
+            "DEMI_TOUR_PREP",
+            "LOG_ROLL"
+          ],
+          "3": [
+            "LIB_EXTENSION",
+            "ARABESQUE",
+            "HEEL_STRETCH",
+            "SCORPION",
+            "FULL_UP",
+            "FULL_DOWN"
+          ]
+        }
+      }
+    },
+    {
+      "code": "PYRAMIDE",
+      "nom": "Pyramides",
+      "juge": "Building",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "calcule",
+      "quantite": "building",
+      "difficulte_max": 15,
+      "execution_max": 15,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "CALIBRAGE_NCA_2026",
+      "note": "Palier complet noté entre 14 et 14,6 sur les feuilles observées (14,1 retenu). Palier partiel déduit d'une note de 13,6. Le nombre de structures n'est pas encore saisi.",
+      "paliers": [
+        {
+          "code": "partiel",
+          "libelle": "Moins de 5 skills différents par la plupart",
+          "points": 13.6,
+          "exige": {
+            "skills": 1,
+            "quantite": "la_plupart"
+          }
+        },
+        {
+          "code": "complet",
+          "libelle": "5 skills différents et 2 structures par la plupart",
+          "points": 14.1,
+          "exige": {
+            "skills": 5,
+            "quantite": "la_plupart"
+          }
+        }
+      ],
+      "types_skill": [
+        "pyramide",
+        "stunt"
+      ]
+    },
+    {
+      "code": "TOSS",
+      "nom": "Tosses",
+      "juge": "Building",
+      "niveaux": [
+        2,
+        3
+      ],
+      "mode": "calcule",
+      "quantite": "building",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "CALIBRAGE_NCA_2026",
+      "note": "2 points lus sur de vraies feuilles. Le palier à 1 point est une hypothèse.",
+      "paliers": [
+        {
+          "code": "moins_majorite",
+          "libelle": "Toss du niveau par moins que la majorité",
+          "points": 1.0,
+          "exige": {
+            "skills": 1,
+            "quantite": "un"
+          }
+        },
+        {
+          "code": "majorite",
+          "libelle": "Toss du niveau par la majorité, synchronisé ou en cascade",
+          "points": 2.0,
+          "exige": {
+            "skills": 1,
+            "quantite": "majorite"
+          }
+        }
+      ],
+      "types_skill": [
+        "toss"
+      ]
+    },
+    {
+      "code": "TUMBLING_DEBOUT",
+      "nom": "Tumbling debout",
+      "juge": "Tumbling",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "calcule",
+      "quantite": "tumbling",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "CALIBRAGE_NCA_2026",
+      "paliers": [
+        {
+          "code": "moins_majorite",
+          "libelle": "Passe du niveau par moins que la majorité",
+          "points": 0.5,
+          "exige": {
+            "skills": 1,
+            "quantite": "un"
+          }
+        },
+        {
+          "code": "majorite",
+          "libelle": "Passe du niveau par la majorité",
+          "points": 1.0,
+          "exige": {
+            "skills": 1,
+            "quantite": "majorite"
+          }
+        },
+        {
+          "code": "la_plupart",
+          "libelle": "Passe du niveau par la plupart",
+          "points": 1.5,
+          "exige": {
+            "skills": 1,
+            "quantite": "la_plupart"
+          }
+        }
+      ],
+      "note": "Paliers de 0,5 à 1,5 et bonus de 0,5 lus sur de vraies feuilles.",
+      "bonus": {
+        "participation": 0,
+        "par_skill_avance": 0.5,
+        "max_skills": 1
+      },
+      "types_skill": [
+        "tumbling_debout"
+      ],
+      "avances": {
+        "statut": "a_verifier",
+        "confiance": "faible",
+        "source": "USS_LEVEL_APPROPRIATE",
+        "note": "Skills avancés par niveau, d'après les documents Level Appropriate 2026-27 de United Scoring (tableaux mal extraits du PDF) et une vraie feuille de score. À faire relire par un juge.",
+        "par_niveau": {
+          "1": [
+            "PONT_ARRIERE",
+            "PONT_AVANT"
+          ],
+          "2": [
+            "FLIC_DEBOUT"
+          ],
+          "3": [
+            "FLICS_ENCHAINES_DEBOUT",
+            "SAUT_FLIC"
+          ]
+        }
+      }
+    },
+    {
+      "code": "TUMBLING_COURU",
+      "nom": "Tumbling couru",
+      "juge": "Tumbling",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "calcule",
+      "quantite": "tumbling",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "CALIBRAGE_NCA_2026",
+      "paliers": [
+        {
+          "code": "moins_majorite",
+          "libelle": "Passe du niveau par moins que la majorité",
+          "points": 0.5,
+          "exige": {
+            "skills": 1,
+            "quantite": "un"
+          }
+        },
+        {
+          "code": "majorite",
+          "libelle": "Passe du niveau par la majorité",
+          "points": 1.0,
+          "exige": {
+            "skills": 1,
+            "quantite": "majorite"
+          }
+        },
+        {
+          "code": "la_plupart",
+          "libelle": "Passe du niveau par la plupart",
+          "points": 1.5,
+          "exige": {
+            "skills": 1,
+            "quantite": "la_plupart"
+          }
+        }
+      ],
+      "note": "Paliers de 0,5 à 1,5 et bonus de 0,5 lus sur de vraies feuilles.",
+      "bonus": {
+        "participation": 0,
+        "par_skill_avance": 0.5,
+        "max_skills": 1
+      },
+      "types_skill": [
+        "tumbling_couru"
+      ],
+      "avances": {
+        "statut": "a_verifier",
+        "confiance": "faible",
+        "source": "USS_LEVEL_APPROPRIATE",
+        "note": "Skills avancés par niveau, d'après les documents Level Appropriate 2026-27 de United Scoring (tableaux mal extraits du PDF) et une vraie feuille de score. À faire relire par un juge.",
+        "par_niveau": {
+          "1": [
+            "RONDADE"
+          ],
+          "2": [
+            "RONDADE_FLIC"
+          ],
+          "3": [
+            "RONDADE_SALTO",
+            "RONDADE_FLIC_SALTO",
+            "ROUE_SANS_MAINS",
+            "SALTO_AVANT"
+          ]
+        }
+      }
+    },
+    {
+      "code": "SAUTS",
+      "nom": "Sauts",
+      "juge": "Tumbling",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "calcule",
+      "quantite": "tumbling",
+      "difficulte_max": 2,
+      "execution_max": 2,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "CALIBRAGE_NCA_2026",
+      "paliers": [
+        {
+          "code": "un_avance",
+          "libelle": "1 saut avancé par la plupart",
+          "points": 0.5,
+          "exige": {
+            "skills": 1,
+            "quantite": "la_plupart"
+          }
+        },
+        {
+          "code": "deux_enchaines",
+          "libelle": "2 sauts avancés enchaînés par la plupart",
+          "points": 1.0,
+          "exige": {
+            "skills": 2,
+            "quantite": "la_plupart"
+          }
+        },
+        {
+          "code": "trois_enchaines",
+          "libelle": "3 sauts avancés enchaînés (ou 2 + 1) par toute l'équipe",
+          "points": 2.0,
+          "exige": {
+            "skills": 3,
+            "quantite": "max"
+          }
+        }
+      ],
+      "note": "2 points lus sur de vraies feuilles, 1 point observé ; le palier à 0,5 est une hypothèse. L'enchaînement des sauts n'est pas encore saisi : chaque saut différent compte.",
+      "types_skill": [
+        "saut"
+      ]
+    },
+    {
+      "code": "DANSE",
+      "nom": "Danse",
+      "juge": "Overall",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "jugement",
+      "min": 1,
+      "max": 4,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT",
+      "note": "Difficulté de 0,5 à 2 et exécution de 0,5 à 2."
+    },
+    {
+      "code": "FORMATIONS",
+      "nom": "Formations et transitions",
+      "juge": "Overall",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "jugement",
+      "min": 3,
+      "max": 5,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT",
+      "note": "Départ à 5, retrait par formation ou transition imprécise. Le plancher de 3 est déduit de l'en-tête."
+    },
+    {
+      "code": "CREATIVITE",
+      "nom": "Créativité de la routine",
+      "juge": "Moyenne de 3 juges",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "jugement",
+      "min": 8,
+      "max": 10,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT",
+      "note": "Scénarios d'après les notes de 19 équipes (décembre 2026)."
+    },
+    {
+      "code": "SHOWMANSHIP",
+      "nom": "Showmanship / performance",
+      "juge": "Moyenne de 3 juges",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "mode": "jugement",
+      "min": 3.5,
+      "max": 5,
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "USS_OVERALL_INT",
+      "note": "Scénarios d'après les notes de 19 équipes (décembre 2026)."
+    }
+  ]
+}
