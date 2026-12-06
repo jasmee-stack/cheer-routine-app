@@ -9,3 +9,5 @@ npm run verifier  # lint, types, tests, build
 ```
 
 Consignes de travail : voir [CLAUDE.md](CLAUDE.md).
+
+Chaque PR reçoit un lien de prévisualisation Vercel (dans la PR), à tester sur téléphone avant validation.
