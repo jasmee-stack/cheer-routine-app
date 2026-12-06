@@ -1,0 +1,83 @@
+{
+  "referentiel": "IASF_AGE",
+  "version": "2026-2027 provisoire",
+  "date_effet": "2026-09-01",
+  "sources": [
+    {
+      "id": "IASF_AGE_26_27",
+      "organisme": "IASF",
+      "titre": "IASF Cheer Age Eligibility 2026-27 (provisoire)",
+      "url": "https://www.iasfworlds.net/wp-content/uploads/2025/11/2026-2027-Cheer-Age-Eligiblity-Provisinal-Nov26.pdf",
+      "version_document": "version provisoire du 26/11/2025",
+      "lu_le": "2026-12-06"
+    }
+  ],
+  "divisions": [
+    {
+      "code": "U12",
+      "libelle": "U12",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "effectif": {
+        "min": 16,
+        "max": 30
+      },
+      "duree_max_s": 150,
+      "annees_naissance": {
+        "de": 2014,
+        "a": 2019
+      },
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_AGE_26_27",
+      "note": "Grille IASF encore provisoire. Varsity Europe publie aussi des tableaux pour 10 à 15 athlètes : certains événements acceptent peut-être des équipes plus petites. Pas de stunt tendu à une seule base en U12."
+    },
+    {
+      "code": "U16",
+      "libelle": "U16",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "effectif": {
+        "min": 16,
+        "max": 30
+      },
+      "duree_max_s": 150,
+      "annees_naissance": {
+        "de": 2010,
+        "a": 2015
+      },
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_AGE_26_27",
+      "note": "Grille IASF encore provisoire. Aux niveaux 1 à 3, pas de séparation filles / mixte."
+    },
+    {
+      "code": "U18",
+      "libelle": "U18 International",
+      "niveaux": [
+        1,
+        2,
+        3
+      ],
+      "effectif": {
+        "min": 16,
+        "max": 30
+      },
+      "duree_max_s": 150,
+      "annees_naissance": {
+        "de": 2008,
+        "a": 2013
+      },
+      "statut": "a_verifier",
+      "confiance": "moyenne",
+      "source": "IASF_AGE_26_27",
+      "note": "Grille IASF encore provisoire, et contradictoire : le texte parle de 24 athlètes au plus en U18, le tableau de 30. Aux niveaux 1 à 3, pas de séparation filles / mixte."
+    }
+  ]
+}
